@@ -1,0 +1,64 @@
+# Report Daily Skill
+
+生成完整的日报（Markdown/HTML/PDF）
+
+## Usage
+
+```bash
+skills/report-daily.sh [--date YYYY-MM-DD] [--format md|html|pdf] [--lang zh|en]
+```
+
+## Arguments
+
+- `--date`: 报告日期，默认为昨天
+- `--format`: 输出格式
+  - `md`: Markdown（默认）
+  - `html`: HTML
+  - `pdf`: PDF（需要系统依赖）
+  - 可同时指定多个：`--format md html pdf`
+- `--lang`: 语言
+  - `zh`: 中文（默认）
+  - `en`: 英文
+
+## Output
+
+生成完整的日报，包含：
+- 一屏摘要（5 维度结论）
+- 关键资产变化表
+- 8 张图表
+- 市场扫描（Top5 涨跌幅）
+- 事件日历（宏观 + Token Unlock）
+- Deep Dive 区域
+
+## Examples
+
+```bash
+# 生成昨天的日报（Markdown）
+skills/report-daily.sh
+
+# 生成今天的日报（HTML）
+skills/report-daily.sh --date today --format html
+
+# 生成多种格式
+skills/report-daily.sh --format md html pdf
+
+# 生成英文日报
+skills/report-daily.sh --lang en
+```
+
+## Files
+
+报告保存在 `assets/reports/` 目录：
+- `daily_report_YYYY-MM-DD.md`
+- `daily_report_YYYY-MM-DD.html`
+- `daily_report_YYYY-MM-DD.pdf`
+
+图表保存在 `assets/charts/` 目录。
+
+## Integration with Claude Code
+
+当用户问类似问题时使用此 skill：
+- "生成今天的日报"
+- "出一份报告"
+- "总结一下今天的市场"
+- "给我看完整的分析报告"

@@ -1,0 +1,32 @@
+# Status Skill
+
+检查系统运行状态
+
+## Usage
+
+```bash
+skills/status.sh
+```
+
+## Output
+
+显示：
+- API 服务器状态
+- 数据库连接状态
+- 可用端点列表
+- 最新数据可用性
+- Skills 列表
+
+## Examples
+
+```bash
+# 检查状态
+skills/status.sh
+```
+
+## Integration with Claude Code
+
+当用户问类似问题时使用此 skill：
+- "系统运行正常吗？"
+- "有最新数据吗？"
+- "检查一下状态"

@@ -1,0 +1,53 @@
+# Conclusions Skill
+
+生成市场结论分析（5 维度）
+
+## Usage
+
+```bash
+skills/conclusions.sh [--date YYYY-MM-DD] [--mode default|conservative|aggressive]
+```
+
+## Arguments
+
+- `--date`: 分析日期，默认为今天
+- `--mode`: 分析模式
+  - `default`: 标准分析
+  - `conservative`: 保守分析（更谨慎的阈值）
+  - `aggressive`: 激进分析（更敏感的阈值）
+
+## Output
+
+返回 5 维度市场分析：
+1. **Risk Regime**: risk_on / neutral / risk_off
+2. **Trend**: BTC/ETH 的 up / range / down
+3. **Deleveraging**: none / mild / severe
+4. **Liquidity**: inflow / neutral / outflow
+5. **Rotation**: btc_lead / alts_lead / mixed
+
+每项包括：
+- 标签（label）
+- 分数（score, -2 到 +2）
+- 证据（bullets，支持结论的数据）
+
+## Examples
+
+```bash
+# 标准分析今天的市场
+skills/conclusions.sh
+
+# 保守模式分析
+skills/conclusions.sh --mode conservative
+
+# 分析昨天的市场
+skills/conclusions.sh --date yesterday
+```
+
+## Integration with Claude Code
+
+当用户问类似问题时使用此 skill：
+- "今天市场怎么样？"
+- "现在是什么行情？"
+- "该买入还是卖出？"
+- "市场风险大吗？"
+- "山寨币有机会吗？"

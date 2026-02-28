@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: market_report_db
+    environment:
+      POSTGRES_USER: market_report
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: market_report
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U market_report"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Market Report Agent API
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: market_report_api
+    environment:
+      - DATABASE_URL=postgresql://market_report:password@postgres:5432/market_report
+      - DEBUG=false
+      - LOG_LEVEL=INFO
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./assets:/app/assets
+      - ./logs:/app/logs
+    command: >
+      sh -c "
+        echo 'Waiting for database...' &&
+        sleep 5 &&
+        echo 'Initializing database...' &&
+        python -c 'from app.db import init_db; init_db()' &&
+        echo 'Starting API server...' &&
+        uvicorn app.main:app --host 0.0.0.0 --port 8000
+      "
+
+  # Optional: Cron service for scheduled reports
+  # scheduler:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #   container_name: market_report_scheduler
+  #   environment:
+  #     - DATABASE_URL=postgresql://market_report:password@postgres:5432/market_report
+  #     - DAILY_REPORT_TIME=08:30
+  #     - TIMEZONE=Asia/Taipei
+  #   depends_on:
+  #     - postgres
+  #   volumes:
+  #     - ./assets:/app/assets
+  #     - ./logs:/app/logs
+  #   command: >
+  #     sh -c "
+  #       echo 'Starting scheduler...' &&
+  #       python -m apscheduler.schedulers.background
+  #     "
+
+volumes:
+  postgres_data:
+    driver: local

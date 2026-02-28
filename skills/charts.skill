@@ -1,0 +1,57 @@
+# Charts Skill
+
+生成市场图表
+
+## Usage
+
+```bash
+skills/charts.sh [--date YYYY-MM-DD] [--format png|svg]
+```
+
+## Arguments
+
+- `--date`: 图表日期，默认为今天
+- `--format`: 图表格式
+  - `png`: PNG 图片（默认）
+  - `svg`: SVG 矢量图
+
+## Output
+
+生成 8 张标准市场图表：
+1. BTC/ETH 价格走势 (7D)
+2. 市值 + Dominance
+3. Top20 涨跌条形图
+4. 涨跌家数统计
+5. OI + Funding
+6. 清算图
+7. 净流入/流出
+8. TradFi 面板
+
+## Files
+
+图表保存在 `assets/charts/` 目录：
+- `price_btc_eth_7d_YYYY-MM-DD.png`
+- `mcap_dominance_YYYY-MM-DD.png`
+- `top20_returns_24h_YYYY-MM-DD.png`
+- ... 等 8 张图表
+
+## Examples
+
+```bash
+# 生成今天的图表（PNG）
+skills/charts.sh
+
+# 生成 SVG 格式
+skills/charts.sh --format svg
+
+# 生成指定日期的图表
+skills/charts.sh --date 2024-01-15
+```
+
+## Integration with Claude Code
+
+当用户问类似问题时使用此 skill：
+- "生成今天的图表"
+- "画出 BTC 和 ETH 的走势"
+- "给我看市场可视化"
+- "生成所有图表"

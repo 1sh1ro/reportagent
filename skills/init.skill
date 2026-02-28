@@ -1,0 +1,68 @@
+# Init Skill
+
+一键初始化 Market Report Agent
+
+## Usage
+
+```bash
+skills/init.sh
+```
+
+或者安装后：
+```bash
+mr-init
+```
+
+## What it does
+
+1. 检查 Python 环境
+2. 安装所有依赖
+3. 配置环境变量（自动使用 SQLite）
+4. 初始化数据库
+5. 创建输出目录
+6. 后台启动 API 服务
+7. 测试 Skills 连接
+
+## Output
+
+```
+==========================================
+Market Report Agent - One-Click Init
+==========================================
+
+📁 Project directory: /path/to/project
+
+Step 1: Checking Python...
+✅ Found Python 3.11.0
+
+Step 2: Installing Python dependencies...
+✅ Dependencies installed
+
+...
+
+✅ Initialization Complete!
+
+Available Skills:
+  mr-init        - Re-initialize
+  mr-status      - Check status
+  mr-universe    - Get Top20 universe
+  mr-metrics     - Get market metrics
+  mr-conclusions - Generate analysis
+  mr-charts      - Generate charts
+  mr-report      - Generate daily report
+
+🎉 Ready to use in Claude Code!
+```
+
+## Notes
+
+- API 服务会在后台运行
+- 日志保存在 `logs/api.log`
+- 如需停止：`kill $(cat .api.pid)`
+
+## Integration with Claude Code
+
+首次使用时调用：
+```
+初始化市场报告系统
+```

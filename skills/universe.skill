@@ -1,0 +1,42 @@
+# Universe Skill
+
+获取当前 BTC/ETH + Top20 加密货币 universe
+
+## Usage
+
+```bash
+skills/universe.sh [--date YYYY-MM-DD]
+```
+
+## Arguments
+
+- `--date`: 查询日期，默认为今天 (格式: YYYY-MM-DD 或 "yesterday")
+
+## Output
+
+返回 JSON 格式的 universe 信息，包括：
+- 资产 symbol
+- 排名
+- 市值
+- 标签 (stablecoin 等)
+
+## Examples
+
+```bash
+# 获取今天的 universe
+skills/universe.sh
+
+# 获取昨天的 universe
+skills/universe.sh --date yesterday
+
+# 获取指定日期
+skills/universe.sh --date 2024-01-15
+```
+
+## Integration with Claude Code
+
+当用户问类似问题时使用此 skill：
+- "今天 Top20 是什么？"
+- "当前 universe 有哪些币？"
+- "BTC 排名第几？"
+- "稳定币有哪些？"

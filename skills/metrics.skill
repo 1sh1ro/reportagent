@@ -1,0 +1,39 @@
+# Metrics Skill
+
+获取市场日度指标数据
+
+## Usage
+
+```bash
+skills/metrics.sh [--date YYYY-MM-DD]
+```
+
+## Arguments
+
+- `--date`: 查询日期，默认为今天
+
+## Output
+
+返回 JSON 格式的市场指标，包括：
+- 市场总览（总市值、Dominance、涨跌家数）
+- TradFi 指标（S&P、Nasdaq、DXY）
+- 资产指标（BTC/ETH 及 Top20 的价格、收益率、波动率）
+- 板块指标（各板块表现）
+
+## Examples
+
+```bash
+# 获取今天的指标
+skills/metrics.sh
+
+# 获取昨天的指标
+skills/metrics.sh --date yesterday
+```
+
+## Integration with Claude Code
+
+当用户问类似问题时使用此 skill：
+- "今天市场表现如何？"
+- "BTC 涨了多少？"
+- "Fear & Greed 指数是多少？"
+- "哪些板块在涨？"

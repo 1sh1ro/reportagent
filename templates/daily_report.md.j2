@@ -1,0 +1,214 @@
+# 二级市场日报（{{ asof }}，Asia/Taipei）
+
+> 数据范围：{{ window_desc }}
+> Universe：BTC/ETH + Top20（按市值，排除稳定币/包装币可配置）
+> 数据状态：{{ data_status }}（缺失项会在文中标注）
+>
+> 生成时间：{{ generated_at.strftime('%Y-%m-%d %H:%M:%S') }} UTC
+
+---
+
+## 一屏摘要（结论 + 证据）
+
+### 风险偏好：{{ conclusions.regime.risk_regime.upper() }}（score={{ conclusions.scores.risk_regime }}）
+
+{% for b in conclusions.evidence_map["risk_regime"] %}
+- {{ b }}
+{% endfor %}
+
+### 趋势：BTC={{ conclusions.regime.trend_btc.upper() }} / ETH={{ conclusions.regime.trend_eth.upper() }}（score={{ conclusions.scores.trend }}）
+
+{% for b in conclusions.evidence_map["trend"] %}
+- {{ b }}
+{% endfor %}
+
+### 去杠杆：{{ conclusions.regime.deleveraging.upper() }}（score={{ conclusions.scores.deleveraging }}）
+
+{% for b in conclusions.evidence_map["deleveraging"] %}
+- {{ b }}
+{% endfor %}
+
+### 流动性/资金流：{{ conclusions.regime.liquidity.upper() }}（score={{ conclusions.scores.liquidity }}）
+
+{% for b in conclusions.evidence_map["liquidity"] %}
+- {{ b }}
+{% endfor %}
+
+### 轮动：{{ conclusions.regime.rotation.upper() }}（score={{ conclusions.scores.rotation }}）
+
+{% for b in conclusions.evidence_map["rotation"] %}
+- {{ b }}
+{% endfor %}
+
+**总评分：{{ conclusions.scores.total }} / 10**（-10 = 极度风险/看空，+10 = 极度风险偏好/看多）
+
+---
+
+## 关键资产变化（TradFi + Crypto）
+
+| Asset | Last | 1D | 7D |
+|---|---:|---:|---:|
+{% if tradfi.spx %}
+| S&P 500 | {{ tradfi.spx.last | format_number(2) }} | {{ tradfi.spx.ret_1d | format_pct(2) }} | {{ tradfi.spx.ret_7d | format_pct(2) }} |
+{% endif %}
+{% if tradfi.ndx %}
+| Nasdaq | {{ tradfi.ndx.last | format_number(2) }} | {{ tradfi.ndx.ret_1d | format_pct(2) }} | {{ tradfi.ndx.ret_7d | format_pct(2) }} |
+{% endif %}
+{% if tradfi.dxy %}
+| DXY | {{ tradfi.dxy.last | format_number(2) }} | {{ tradfi.dxy.ret_1d | format_pct(2) }} | — |
+{% endif %}
+{% if btc %}
+| BTC | ${{ btc.close_usd | format_number(0) }} | {{ btc.ret_1d | format_pct(2) }} | {{ btc.ret_7d | format_pct(2) }} |
+{% endif %}
+{% if eth %}
+| ETH | ${{ eth.close_usd | format_number(0) }} | {{ eth.ret_1d | format_pct(2) }} | {{ eth.ret_7d | format_pct(2) }} |
+{% endif %}
+
+{% if market %}
+### 市场总览
+
+| Metric | Value |
+|---|---:|
+{% if market.total_mcap_usd %}
+| 总市值 | {{ market.total_mcap_usd | format_usd(0) }} |
+{% endif %}
+{% if market.btc_dominance %}
+| BTC Dominance | {{ market.btc_dominance | format_pct(1) }} |
+{% endif %}
+{% if market.eth_dominance %}
+| ETH Dominance | {{ market.eth_dominance | format_pct(1) }} |
+{% endif %}
+{% if market.fear_greed %}
+| Fear & Greed | {{ market.fear_greed | format_number(0) }} |
+{% endif %}
+{% if market.advancers is not none %}
+| 上涨家数 | {{ market.advancers }} |
+{% endif %}
+{% if market.decliners is not none %}
+| 下跌家数 | {{ market.decliners }} |
+{% endif %}
+{% endif %}
+
+---
+
+## 市场扫描（Top20+BTC/ETH）
+
+### 当日涨幅 Top5
+
+{% for row in top_gainers %}
+- **{{ row.symbol }}**：{{ row.ret_1d | format_pct(2) }}
+  {% if row.volume_usd %}
+  （成交额={{ row.volume_usd | format_usd(0) }}）
+  {% endif %}
+{% else %}
+- （数据缺失）
+{% endfor %}
+
+### 当日跌幅 Top5
+
+{% for row in top_losers %}
+- **{{ row.symbol }}**：{{ row.ret_1d | format_pct(2) }}
+  {% if row.volume_usd %}
+  （成交额={{ row.volume_usd | format_usd(0) }}）
+  {% endif %}
+{% else %}
+- （数据缺失）
+{% endfor %}
+
+---
+
+## 今日关键事件
+
+### 宏观
+
+{% if events.macro | length == 0 %}
+- （无 / 数据缺失）
+{% else %}
+{% for e in events.macro %}
+- **{{ e.ts_local }}**｜{{ e.title }}
+  {% if e.importance %}
+  （重要性={{ e.importance }}/5）
+  {% endif %}
+{% endfor %}
+{% endif %}
+
+### Token Unlock
+
+{% if events.unlocks | length == 0 %}
+- （无 / 数据缺失）
+{% else %}
+{% for u in events.unlocks %}
+- **{{ u.ts_local }}**｜{{ u.symbol }} 解锁
+  {% if u.amount_usd %}
+  ：{{ u.amount_usd | format_usd(0) }}
+  {% endif %}
+  {% if u.percent_circulating %}
+  （占流通={{ u.percent_circulating | format_pct(1) }}）
+  {% endif %}
+{% endfor %}
+{% endif %}
+
+---
+
+## Deep Dive：{{ deep_dive.title if deep_dive else "今日暂无专题" }}
+
+{% if deep_dive %}
+{{ deep_dive.body }}
+{% else %}
+*今日暂无深度分析内容*
+{% endif %}
+
+---
+
+## 免责声明
+
+本文仅为信息汇总与研究观点，不构成投资建议。数字资产价格波动大，请自行评估风险。
+
+历史数据不代表未来表现。报告中所有结论基于公开数据计算，可能存在数据延迟或错误。
+
+---
+
+## 附录
+
+### 数据来源
+
+- **价格/市值**：CoinGecko API
+- **衍生品**：Coinglass / Exchange APIs
+- **TradFi**：Stooq / FRED
+- **情绪指数**：Alternative.me
+- **事件**：自维护日历 / TokenUnlocks.app
+
+### 评分体系说明
+
+**风险偏好**（-2 ~ +2）
+- +2：risk_on（TradFi大涨、情绪贪婪、山寨强于BTC）
+- +1：温和risk_on
+- 0：中性
+- -1：温和risk_off
+- -2：risk_off（TradFi大跌、情绪恐惧、资金转向BTC）
+
+**趋势**（-2 ~ +2）
+- +2：强劲上涨（突破、RSI高）
+- +1：上涨
+- 0：震荡
+- -1：下跌
+- -2：强劲下跌（破位、RSI低）
+
+**去杠杆**（-2 ~ 0）
+- 0：无去杠杆
+- -1：温和去杠杆（清算>p75或OI下降>3%）
+- -2：严重去杠杆（清算>p90且OI下降>6%）
+
+**流动性**（-1 ~ +1）
+- +1：净流出（交易所净流出=潜在卖压减少，偏多）
+- 0：中性
+- -1：净流入（潜在卖压增加）
+
+**轮动**（-1 ~ +1）
+- +1：alts_lead（山寨跑赢BTC 1%+）
+- 0：mixed
+- -1：btc_lead（BTC跑赢山寨，避险情绪）
+
+---
+
+*本报告由 Market Report Agent 自动生成*
